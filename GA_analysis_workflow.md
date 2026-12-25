@@ -17,20 +17,20 @@
 ---
 
 ## 1. Подготовить рабочую директорию
-cd "/mnt/c/Users/User/Desktop/Магистратура/ВКР"
-mkdir -p GA_runs
+- cd "/mnt/c/Users/User/Desktop/Магистратура/ВКР"
+- mkdir -p GA_runs
 
 ## 2. Распаковать архивы
-cd GA_runs
-unzip -o "../Archieves/runN_analysis.zip" -d runN
-ls -lh runN
-unzip -o `../Archieves/ga_analysis_scripts.zip` # Чтобы избежать дублирования папок, флаг -d можно не указывать
-Ожидаемо: `runN/runN_analysis/` с `logout_chunk1..6` и `computed_proteins_chunk1..6`.
-Если внутри одна папка — работать с ней.
+- cd GA_runs
+- unzip -o "../Archieves/runN_analysis.zip" -d runN
+- ls -lh runN
+- unzip -o `../Archieves/ga_analysis_scripts.zip` # Чтобы избежать дублирования папок, флаг -d можно не указывать
+- Ожидаемо: `runN/runN_analysis/` с `logout_chunk1..6` и `computed_proteins_chunk1..6`.
+- Если внутри одна папка — работать с ней.
 
 ## 3. Активировать окружение
-cd "/mnt/c/Users/User/Desktop/Магистратура/ВКР"
-source `ga_analysis_env/bin/activate`
+- cd "/mnt/c/Users/User/Desktop/Магистратура/ВКР"
+- source `ga_analysis_env/bin/activate`
 python -c "import numpy, pandas, matplotlib, openpyxl; print('ok')"
 
 ## 4. Определить параметры для анализа
@@ -43,13 +43,13 @@ head -2 `runN/runN_analysis/logout_chunk1`
 если на 7 меньше (12, 86, 211, 49) — --offset 7.
 
 ## 5. Основной анализ
-cd GA_runs/runN/runN_analysis
-SCRIPTS="/mnt/c/Users/User/Desktop/Магистратура/ВКР/ga_analysis_scripts"
-python "$SCRIPTS/analyze_ga_single.py" \
-    --dir . \
-    --target 0.0 \
-    --offset 0 \
-    --out single_analysis
+- cd GA_runs/runN/runN_analysis
+- SCRIPTS="/mnt/c/Users/User/Desktop/Магистратура/ВКР/ga_analysis_scripts"
+- python "$SCRIPTS/analyze_ga_single.py" \
+-    --dir . \
+-    --target 0.0 \
+-    --offset 0 \
+-    --out single_analysis
 
 Выходные файлы single_analysis/:
 | Файл | Содержимое |
@@ -96,14 +96,14 @@ python "$SCRIPTS/ga_epistasis.py" \
 
 Проверить:
 
-cat single_epistasis/qc.txt
-head -20 single_epistasis/pairs_obj1.csv
-head -20 single_epistasis/triples_obj1.csv
+- cat single_epistasis/qc.txt
+- head -20 single_epistasis/pairs_obj1.csv
+- head -20 single_epistasis/triples_obj1.csv
 
 ## 8. (Опционально) Топ-мутации
 
-head -30 single_analysis/high_confidence_beneficial_substitutions.csv
-head -20 single_analysis/position_ranked_mutations.csv
+- head -30 single_analysis/high_confidence_beneficial_substitutions.csv
+- head -20 single_analysis/position_ranked_mutations.csv
 
 ## 9. Повторить для всех запусков
 
