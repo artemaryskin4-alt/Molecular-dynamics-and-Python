@@ -134,8 +134,8 @@ done
 
 ## 11. Консенсус по запускам
 
-cd "/mnt/c/Users/User/Desktop/Магистратура/ВКР"
-python consensus_mutations.py \
+- cd "/mnt/c/Users/User/Desktop/Магистратура/ВКР"
+- python consensus_mutations.py \
     --xlsx "C13C14_dihedrals_summary.xlsx" \
     --out consensus
 
