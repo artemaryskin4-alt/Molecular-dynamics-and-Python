@@ -155,31 +155,31 @@ done
 ## Шпаргалка команд
 
 # Окружение
-cd "/mnt/c/Users/User/Desktop/Магистратура/ВКР"
-source ga_analysis_env/bin/activate
-SCRIPTS="/mnt/c/Users/User/Desktop/Магистратура/ВКР/ga_analysis_scripts"
+- cd "/mnt/c/Users/User/Desktop/Магистратура/ВКР"
+- source ga_analysis_env/bin/activate
+- SCRIPTS="/mnt/c/Users/User/Desktop/Магистратура/ВКР/ga_analysis_scripts"
 
 # Распаковать
-cd GA_runs
-unzip -o "../Archieves/runN_analysis.zip" -d runN
+- cd GA_runs
+- unzip -o "../Archieves/runN_analysis.zip" -d runN
 
 # Параметры
 head -2 runN/runN_analysis/logout_chunk1
 
 # Основной анализ
-cd runN/runN_analysis
-python "$SCRIPTS/analyze_ga_single.py" --dir . --target 0.0 --offset 0 --out single_analysis
-cat single_analysis/qc.txt
+- cd runN/runN_analysis
+- python "$SCRIPTS/analyze_ga_single.py" --dir . --target 0.0 --offset 0 --out single_analysis
+- cat single_analysis/qc.txt
 
 # Эпистаз
-python "$SCRIPTS/ga_epistasis.py" --dir . --nobj 1 --target 0.0 --offset 0 --out single_epistasis
-cat single_epistasis/qc.txt
-head -20 single_epistasis/pairs_obj1.csv
-head -20 single_epistasis/triples_obj1.csv
+- python "$SCRIPTS/ga_epistasis.py" --dir . --nobj 1 --target 0.0 --offset 0 --out single_epistasis
+- cat single_epistasis/qc.txt
+- head -20 single_epistasis/pairs_obj1.csv
+- head -20 single_epistasis/triples_obj1.csv
 
 # Консенсус (после заполнения Excel)
-cd "/mnt/c/Users/User/Desktop/Магистратура/ВКР"
-python consensus_mutations.py --xlsx "C13C14_dihedrals_summary.xlsx" --out consensus
+- cd "/mnt/c/Users/User/Desktop/Магистратура/ВКР"
+- python consensus_mutations.py --xlsx "C13C14_dihedrals_summary.xlsx" --out consensus
 
 ## Частые проблемы и решения
 
